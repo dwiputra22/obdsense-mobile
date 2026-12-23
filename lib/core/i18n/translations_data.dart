@@ -542,6 +542,15 @@ const Map<String, String> enOfId = <String, String>{
   'Kapasitas tangki tidak valid (10–200 liter).': 'Invalid tank capacity (10–200 liters).',
   'Transmisi kendaraan Anda (CVT / e-CVT / listrik) tidak punya gigi tetap, jadi ditampilkan sebagai D. Ubah jenis transmisi di Profil Kendaraan bila keliru.': 'Your vehicle\'s transmission (CVT / e-CVT / electric) has no fixed gears, so it is shown as D. Change the transmission type in Vehicle Profile if this is wrong.',
   'Nilai awal mengikuti data kendaraan di Profil Kendaraan; jika belum diisi: Manual 5 gigi, Automatic 4 gigi. Ubah jumlah gigi bila mobil Anda berbeda.': 'Defaults follow the vehicle data in Vehicle Profile; if not filled in: Manual 5 gears, Automatic 4 gears. Change the gear count if your car differs.',
+  'Mekanik AI gagal memproses data. Coba lagi.': 'AI Mechanic could not process the data. Please try again.',
+  'Tidak dapat terhubung ke server. Periksa koneksi internet Anda.': 'Cannot reach the server. Check your internet connection.',
+  'Mekanik AI terlalu lama merespons. Coba lagi sebentar.': 'AI Mechanic took too long to respond. Try again shortly.',
+  'Aplikasi tidak diizinkan mengakses server. Perbarui aplikasi ke versi terbaru.': 'This app is not allowed to access the server. Update to the latest version.',
+  'Server sedang tidak aktif. Coba lagi nanti.': 'The server is currently offline. Try again later.',
+  'Kendaraan belum terdaftar di server. Sinkronkan dulu di Profil Kendaraan.': 'This vehicle is not registered on the server. Sync it first in Vehicle Profile.',
+  'AI Mechanic sedang ramai - coba lagi sebentar.': 'AI Mechanic is busy - try again shortly.',
+  'Kuota AI Mechanic hari ini sudah habis - coba lagi besok.': "Today's AI Mechanic quota is used up - try again tomorrow.",
+  'Layanan AI sedang bermasalah. Coba lagi sebentar.': 'The AI service is having problems. Try again shortly.',
 };
 
 const Map<String, String> idOfEn = <String, String>{
@@ -682,4 +691,6 @@ const Map<String, String> idOfEn = <String, String>{
   '{0} sample · {1}': '{0} sampel · {1}',
   '{0} titik anomali dari {1} trip': '{0} titik anomali dari {1} perjalanan',
   '{0}/30 sample': '{0}/30 sampel',
+  'AI Mechanic sedang ramai - coba lagi sebentar.': 'Mekanik AI sedang ramai - coba lagi sebentar.',
+  'Kuota AI Mechanic hari ini sudah habis - coba lagi besok.': 'Kuota Mekanik AI hari ini sudah habis - coba lagi besok.',
 };

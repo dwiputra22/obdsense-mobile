@@ -3,6 +3,7 @@ import '../../core/i18n/tr_text.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_colors.dart';
 import '../../providers/app_providers.dart';
+import '../../services/api/ai_mechanic_error.dart';
 import '../../services/intelligence/driving_state_classifier.dart';
 import '../../services/intelligence/drift_detector.dart';
 import '../../core/motion/motion.dart';
@@ -50,9 +51,9 @@ class _VehicleFingerprintPageState extends ConsumerState<VehicleFingerprintPage>
                 })
             .toList(),
       });
-      setState(() => _narration = result);
+      if (mounted) setState(() => _narration = result);
     } catch (e) {
-      setState(() => _error = 'Gagal: $e');
+      if (mounted) setState(() => _error = aiMechanicErrorMessage(e));
     } finally {
       if (mounted) setState(() => _loadingNarration = false);
     }

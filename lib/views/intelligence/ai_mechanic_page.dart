@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/motion/motion.dart';
 import '../../core/theme/app_colors.dart';
 import '../../providers/app_providers.dart';
+import '../../services/api/ai_mechanic_error.dart';
 import '../../services/intelligence/vehicle_health_score_calculator.dart';
 import '../../widgets/app_page.dart';
 import '../../widgets/glass_card.dart';
@@ -60,9 +61,9 @@ class _AiMechanicPageState extends ConsumerState<AiMechanicPage> {
 
       final api = ref.read(apiServiceProvider);
       final explanation = await api.analyzeWithAiMechanic(vehicleId, context);
-      setState(() => _result = explanation);
+      if (mounted) setState(() => _result = explanation);
     } catch (e) {
-      setState(() => _error = 'Gagal memanggil AI Mechanic: $e');
+      if (mounted) setState(() => _error = aiMechanicErrorMessage(e));
     } finally {
       if (mounted) setState(() => _loading = false);
     }
