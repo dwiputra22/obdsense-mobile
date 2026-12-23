@@ -43,7 +43,16 @@ jobs:
 
       - run: flutter pub get
 
-      - run: flutter build ios --release --no-codesign
+      # Artifact di repo publik bisa di-download siapa saja, jadi key backend hanya
+      # dimasukkan ke aplikasi kalau repo private.
+      - name: Build
+        env:
+          DEVICE_API_KEY: ${{ github.event.repository.private && secrets.DEVICE_API_KEY || '' }}
+        run: |
+          if [ -z "$DEVICE_API_KEY" ]; then
+            echo "::warning::DEVICE_API_KEY kosong (repo publik atau secret belum diset) - fitur backend tidak akan jalan."
+          fi
+          flutter build ios --release --no-codesign --dart-define=DEVICE_API_KEY="$DEVICE_API_KEY"
 
       - name: Pastikan izin iOS ikut ter-build
         run: |

@@ -92,6 +92,8 @@ class ApiService {
     final res = await dio.post(
       '/vehicles/$vehicleId/ai-mechanic',
       data: {...context, 'language': AppLanguage.current.name},
+      // Claude di backend bisa butuh lebih dari receiveTimeout bawaan (10 dtk).
+      options: Options(receiveTimeout: const Duration(seconds: 150)),
     );
     return res.data['explanation'] as String;
   }

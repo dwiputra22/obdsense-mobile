@@ -11,7 +11,8 @@ class AppConstants {
   static const String activeVehicleIdKey = 'active_vehicle_id';
   static const String activeVinKey = 'active_vin';
 
-  static const String deviceApiKey = 'XXXAAAQQQWWWBBB';
+  /// Diisi saat build: --dart-define-from-file=dart_defines.json (tidak di-commit).
+  static const String deviceApiKey = String.fromEnvironment('DEVICE_API_KEY');
 
   static const double highCoolantTempC = 100;
   static const double lowBatteryVoltage = 12.3;
