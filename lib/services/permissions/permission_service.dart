@@ -20,12 +20,9 @@ class PermissionSnapshot {
 
 class PermissionService {
   Future<void> requestBluetoothPermissions() async {
-    final statuses = await [
-      Permission.bluetoothScan,
-      Permission.bluetoothConnect,
-    ].request();
+    final statuses = await _bluetoothPermissions.request();
 
-    final allGranted = statuses.values.every((s) => s.isGranted);
+    final allGranted = statuses.values.every(_ok);
     if (!allGranted) {
       throw Exception(
         'Izin Bluetooth (scan & connect) diperlukan untuk terhubung ke adaptor OBD-II.',

@@ -1,0 +1,66 @@
+# Build IPA tanpa tanda tangan (unsigned) untuk dipasang ke iPhone dari Windows
+# lewat Sideloadly. Jalankan manual: tab Actions > Build iOS > Run workflow.
+name: Build iOS
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: 3.47.4
+          cache: true
+
+      - name: Versi alat
+        run: |
+          flutter --version
+          xcodebuild -version
+          pod --version
+
+      # Opsional: tanpa secret ini aplikasi tetap jalan, hanya peta yang kosong.
+      - name: Tulis key Google Maps
+        env:
+          GOOGLE_MAPS_API_KEY: ${{ secrets.GOOGLE_MAPS_IOS_API_KEY }}
+        run: |
+          if [ -z "$GOOGLE_MAPS_API_KEY" ]; then
+            echo "::warning::Secret GOOGLE_MAPS_IOS_API_KEY belum diset - peta akan kosong."
+          fi
+          printf 'GOOGLE_MAPS_API_KEY=%s\n' "$GOOGLE_MAPS_API_KEY" > ios/Flutter/Secrets.xcconfig
+
+      - run: flutter pub get
+
+      - run: flutter build ios --release --no-codesign
+
+      - name: Pastikan izin iOS ikut ter-build
+        run: |
+          for key in NSBluetoothAlwaysUsageDescription NSLocalNetworkUsageDescription NSLocationWhenInUseUsageDescription; do
+            /usr/libexec/PlistBuddy -c "Print :$key" build/ios/iphoneos/Runner.app/Info.plist
+          done
+
+      - name: Kemas IPA
+        run: |
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ipa/Payload/
+          cd build/ipa
+          zip -qry RushSense-unsigned.ipa Payload
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: RushSense-ios-${{ github.run_number }}
+          path: build/ipa/RushSense-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 7
